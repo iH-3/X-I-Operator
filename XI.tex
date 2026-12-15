@@ -1,0 +1,161 @@
+% XeLaTeX. Fonts: Noto Serif CJK SC or SimSun.
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,fontspec}
+\IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{\setmainfont[AutoFakeBold=2]{SimSun}}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\linespread{1.23}
+\setlength\parindent{2em}
+\newcommand\X{\mathscr X_P}
+\newcommand\I{\mathscr I_P}
+\newcommand\U{\widetilde U}
+\newcommand\V{\widetilde V}
+\newcommand\W{\widetilde W}
+\newcommand\CU{\mathfrak C_U}
+\newcommand\CV{\mathfrak C_V}
+\newcommand\head[1]{\par\medskip\noindent\textbf{#1}\quad}
+\pagestyle{myheadings}\markright{\upshape X-I-Operator\qquad 零点关系与闭包对偶}
+\begin{document}
+\begin{center}
+{\LARGE $\X$ 与 $\I$ 的六类基本问题}\\[6pt]
+正问题、逆问题与闭集分类
+\end{center}
+\section{零点关系与问题的陈述}
+设 $R,S$ 为交换幺环，$V,W$ 分别为 $R$-模和 $S$-模。赋予函数集 $W^V$ 逐点的 $S$-模结构，取其子模 $U$。设 $\U,\V,\W$ 依次为
+\[
+ \operatorname{End}_S(U),\qquad\operatorname{End}_R(V),\qquad
+ \operatorname{End}_S(W)
+\]
+上的左模。给定映射 $P:\U\times\V\to\W$。对 $A,Z\subseteq\U$ 和 $B,Y\subseteq\V$，定义
+\[
+\begin{aligned}
+ \X(A)&=\{x\in\V:\ \forall T\in A,\ P(T,x)=0\},\\
+ \I(B)&=\{T\in\U:\ \forall x\in B,\ P(T,x)=0\}.
+\end{aligned}
+\]
+称 $\U$ 为算子侧，$\V$ 为点侧。单元素集的花括号可以省略。一般的 $T\in\U$ 未必能作用于 $x$，两者的关系由 $P$ 指定。
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{clcl}
+\hline
+编号&问题&给定&求解目标\\\hline
+I&$\X$ 正问题&$A$&求 $Y=\X(A)$\\
+II&$\I$ 正问题&$B$&求 $Z=\I(B)$\\
+III&$\X$ 逆问题&$Y$&求全部 $A$ 使 $\X(A)=Y$\\
+IV&$\I$ 逆问题&$Z$&求全部 $B$ 使 $\I(B)=Z$\\
+V&$\I\X$ 问题&$P$&求全部 $A$ 使 $\I\X(A)=A$\\
+VI&$\X\I$ 问题&$P$&求全部 $B$ 使 $\X\I(B)=B$\\\hline
+\end{tabular}
+\end{center}
+\head{正问题的基本分解}
+对任意集合族都有
+\[
+ \X\Bigl(\bigcup_i A_i\Bigr)=\bigcap_i\X(A_i),\qquad
+ \I\Bigl(\bigcup_i B_i\Bigr)=\bigcap_i\I(B_i).
+\]
+这是因为在并集上处处消失等价于在每个成员上处处消失。取单元素集族即可把正问题化为求交。取空族得 $\X(\varnothing)=\V$ 和 $\I(\varnothing)=\U$。
+
+以下两节只使用关系 $T\perp_P x\iff P(T,x)=0$。因此，具有相同零点关系的两个映射给出完全相同的六类问题。
+\newpage
+\section{反序对应与两个闭集格}
+记 $C_U=\I\X$，$C_V=\X\I$。下文复合从右向左读。
+\head{定理 1（反序 Galois 对应）}
+两个算子均反序，且
+\[
+ A\subseteq\I(B)\iff B\subseteq\X(A),\qquad
+ \X\I\X=\X,\quad \I\X\I=\I.
+\]
+因而 $C_U,C_V$ 均为闭包算子。
+\head{证明}
+扩大约束集只能缩小解集，故有反序性。上述等价式的两端都表示 $P$ 在 $A\times B$ 上恒为零。分别令 $B=\X(A)$ 和 $A=\I(B)$ 得
+\[
+ A\subseteq C_U(A),\qquad B\subseteq C_V(B).
+\]
+第一式给出 $\X C_U(A)\subseteq\X(A)$，第二式给出 $\X(A)\subseteq C_V\X(A)$。由于 $\X C_U=C_V\X$，两处均取等号。交换两侧得到另一恒等式。两个复合均单调，由三重复合恒等式又知二者幂等，结合扩张性即得结论。\hfill$\square$
+
+记 $\CU=\{A:C_U(A)=A\}$，$\CV=\{B:C_V(B)=B\}$。称其中元素为各侧的 $P$-闭集。
+\head{定理 2（分类与对偶）}
+有
+\[
+ \CU=\operatorname{Im}\I,\qquad \CV=\operatorname{Im}\X,\qquad
+ \CU^{\mathrm{op}}\cong\CV .
+\]
+两侧都是完备格。以算子侧为例，对任意闭集族有
+\[
+ \bigwedge_i A_i=\bigcap_i A_i,\qquad
+ \bigvee_i A_i=C_U\Bigl(\bigcup_i A_i\Bigr).
+\]
+\head{证明}
+由 $\I\X\I=\I$ 知 $\I$ 的每个值都是闭集，反之闭集 $A=\I(\X(A))$ 属于其像。点侧同理。限制到闭集后两个反序映射互逆。由单调性，交的闭包包含于每个 $A_i$，结合扩张性即知交闭。并的闭包为包含各成员的最小闭集，故为上确界。\hfill$\square$
+
+算子侧的底、顶分别是 $\I(\V),\U$，点侧的底、顶分别是 $\X(\U),\V$。点侧闭集构成某个拓扑的全体闭集，当且仅当 $\X(\U)=\varnothing$ 且两个闭集的并仍闭。另一侧同理。
+\head{规范代表}
+$\X(A_1)=\X(A_2)$ 当且仅当 $C_U(A_1)=C_U(A_2)$。正向施以 $\I$，反向施以 $\X$ 并用定理 1 即得。故每个等价类中有唯一闭集，它同时是最大元。具体地，
+\[
+ T\in C_U(A)\iff\X(A)\subseteq\X(T).
+\]
+这给出了方程 $P(T,x)=0$ 由原方程组推出的充要条件。
+\newpage
+\section{逆问题的全部解与表示的大小}
+\head{定理 3（可实现性与全部表示）}
+问题 III 有解当且仅当 $C_V(Y)=Y$。若有解，则
+\[
+ \{A:\X(A)=Y\}=\{A:C_U(A)=\I(Y)\}.
+\]
+其最大解为 $\I(Y)$。对偶地，问题 IV 有解当且仅当 $C_U(Z)=Z$，此时全部解为 $\{B:C_V(B)=\X(Z)\}$，最大解为 $\X(Z)$。
+\head{证明}
+可实现性由定理 2 得到。若 $\X(A)=Y$，施以 $\I$ 即得所需等式。反之，施以 $\X$ 得 $\X(A)=C_V(Y)=Y$。扩张性给出 $A\subseteq\I(Y)$，而 $\I(Y)$ 自身是解。交换两侧即得其余结论。\hfill$\square$
+
+因此问题 VI 判定问题 III 的可实现性，而问题 V 中闭集 $\I(Y)$ 的生成集给出问题 III 的全部解。问题 IV 的两侧角色互换。
+\head{分离与覆盖}
+令 $D_T=\{x:P(T,x)\ne0\}$。由补集运算，
+\[
+ \X(A)=Y\iff A\subseteq\I(Y)\ \text{且}\ 
+ \bigcup_{T\in A}D_T=\V\setminus Y.
+\]
+故 $Y$ 可实现当且仅当每个 $x\notin Y$ 都能被某个在 $Y$ 上消失的 $T$ 分离。可实现时定义
+\[
+ \mu_{\mathscr X}(Y)=\min_{\X(A)=Y}|A|,\qquad
+ \mu_{\mathscr I}(Z)=\min_{\I(B)=Z}|B|.
+\]
+第一式为上述覆盖的最小基数。全空间的表示数为零，单元素表示另需存在某个 $T$ 在全空间上消失。对真子集，单元素可表示等价于表示数为一。
+\head{极小表示}
+表示 $A$ 关于包含关系极小，当且仅当每个 $T\in A$ 都有见证点
+\[
+ x_T\in\X(A\setminus\{T\})\setminus\X(A).
+\]
+事实上，若某个真子集仍是表示，则删去该子集以外的任一元素也仍是表示。反之，见证点保证删去任何一个元素都会扩大解集。
+\head{反例（极小表示不存在）}
+取 $R=S=V=W=\mathbb Z$，$U$ 为常值函数模，三个带波浪号的模均取 $\mathbb Z$，通过自然同构赋予作用。令 $P(T,x)$ 在 $|x|\ge |T|$ 时取零，其余取一。于是
+\[
+ \X(A)=\varnothing\iff\{|T|:T\in A\}\ \text{无界}.
+\]
+有限集有界，$\mathbb Z$ 自身给出表示，故 $\mu_{\mathscr X}(\varnothing)=\aleph_0$。无界集删除一个元素仍无界，所以不存在极小表示。
+\newpage
+\section{线性条件与代数差}
+\head{线性情形}
+经标量自同态赋予 $\U,\W$ 自然的 $S$-模结构。若每个 $P_x=P(-,x)$ 都是 $S$-线性的，则
+\[
+ \I(B)=\bigcap_{x\in B}\ker P_x,\qquad
+ \X(A)=\X(\langle A\rangle_S),\qquad
+ \langle A\rangle_S\subseteq C_U(A).
+\]
+前两式来自核对子模运算封闭，第三式由扩张性得到。若两侧为域 $K$ 上有限维空间，$P$ 为非退化的 $K$ 值双线性配对，则两侧闭包恰为线性张成。事实上，配对将每侧同构到另一侧的对偶空间，任一子空间外的向量都可用延拓基的方法构造线性泛函与该子空间分离。
+\head{定理 4（有限约束）}
+设 $S=K$ 为域，$\dim_K\U=n\ge1$，$\dim_K\W=m<\infty$。假设每个 $P_x$ 由次数至多为 $d$ 的 $K$-多项式律给出，称 $P$ 为次数至多 $d$ 的代数差。则对任意 $B$ 存在 $B_0\subseteq B$ 使
+\[
+ \I(B_0)=\I(B),\qquad |B_0|\le\binom{n+d}{d}.
+\]
+若各律均为 $r$ 次齐次，可将上界换为 $\binom{n+r-1}{r}$。
+\head{证明}
+取基后将 $P_x$ 写成 $m$ 个坐标多项式。由 $x\in B$ 给出的全部坐标多项式张成次数至多 $d$ 的多项式空间的一个子空间。从这些多项式中选出该子空间的一组基，令 $B_0$ 收集基元素的来源点。每个原约束的坐标都是所选基的线性组合，故两组约束等价。按单项式计数即得两种上界。此论证使用形式多项式，亦适用于有限域。\hfill$\square$
+\head{推论（另一侧也有相同上界）}
+记 $v(T)$ 为上述单项式在 $T$ 处的取值向量。存在依赖于 $x$ 的矩阵 $M_x$ 使 $P(T,x)=M_xv(T)$。从 $v(A)$ 中取其张成空间的一组基，每个基向量取一个原像组成 $A_0\subseteq A$。对任意 $x$，$M_x$ 消去这组基等价于消去整个 $v(A)$。故 $\X(A_0)=\X(A)$，且 $|A_0|$ 满足定理 4 的相应上界。
+\head{次数无统一上界时}
+取 $R=S=V=W=\mathbb Q$，$U$ 为常值函数模，三个带波浪号的模均为 $\mathbb Q$。令 $k(x)=\lfloor |x|\rfloor$，
+\[
+ P(T,x)=\prod_{j=1}^{k(x)}(T-j).
+\]
+空积取一。每个 $P_x$ 都是非零多项式。任一非空 $B$ 只需保留其中 $k(x)$ 最小的一点即可保持 $\I(B)$。但 $A=\{1,2,\ldots\}$ 满足 $\X(A)=\varnothing$，而每个有限子集的公共零点集均含充分大的整数。这里排除的是从原约束中有限抽取，允许换用其他算子时 $\X(0)=\varnothing$。
+\end{document}
